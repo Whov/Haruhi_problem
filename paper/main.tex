@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,pdfauthor={Bruno Bucciotti}]{hyperref}
+\title{A stronger general lower bound for superpermutations}
+\author{Bruno Bucciotti}
+\date{December 2026}
+\begin{document}
+\maketitle
+\paragraph{Statement.}
+Let $S(n)$ be the minimum length of a word containing every permutation
+of $n$ symbols as a contiguous substring. The Lean theorem
+\texttt{AlmanacSubmission.improved\_general\_lower} bounds $S(n)$
+from below for every $n\ge13$. Its three branches correspond to
+the residue of $n$ modulo three. The exact piecewise expression is
+\texttt{GeneralThree.secondBound}. This note supplies an explicit formula
+and comparison for its most recent refinement, the branch $n=3m+2$.
+
+\paragraph{Inherited results and priority.}
+The starting point is Jaehun Jung's alternating-chain bound
+(Almanac~\href{https://superpermutations.com/b/55}{\#55}) and its
+\href{https://github.com/aistaralchemist-cyber/superpermutation-bounds-2026/tree/29b4ac619862ccf9c5a15dacfbb8ed80ba6a25b2}{Lean formalization}.
+The extension reuses Lean modules from that development. The slot
+coordinates build on Jung's earlier fourteen-symbol work
+(\href{https://superpermutations.com/b/52}{\#52}) and Jay Pantone's
+full-run and return machinery. Pantone's
+\href{https://superpermutations.com/b/34}{chain-return lower bound (\#34)}
+supplies both the earlier comparison formula and the transfer of a chain
+inequality to a word-length bound. The source inventory and licenses
+retain the original module-level credits, including those for Jakub
+Halfar, Zach Hunter, Uku Raudvere, Xiaolong Liu, and Jay Pantone.
+
+\paragraph{New argument.}
+The three branches exclude additional patterns that would produce a
+second occurrence of the same permutation along a path of distinct
+permutations. For $n\equiv 0\pmod 3$, six forbidden directed transitions
+give a sharper path score. For $n\equiv 1\pmod 3$, the new collision
+witnesses cap the number of consecutive repetitions of maximal paid
+pieces in Jung's alternating-chain pattern. In the $n=3m+2$ branch, let $E$ denote an efficient
+pair of chains, $A,B$ the two unit-loss modifications of that pair,
+and $d=R-1$, where $R$ is Pantone's efficient return order.
+The two-sided improvement forbids $EA E^d A$ and $BE^d A$, in
+addition to the earlier exclusion $E^d BE$ within this development.
+Consequently an interior full run cannot have positive neighboring
+runs separated from it by unit losses on both sides.
+Counting the exceptions bounds the total number of efficient pairs by
+$(d-1)(L+1)+2$, where $L$ is the total loss. The inherited transfer applies
+to the resulting tighter packing inequality.
+
+\paragraph{Comparison with the published general bound.}
+Set $s=n-1$, $D=s^2-2s-2$, and define
+\[
+F_n(p,t)=n+(n+1)s!-3+
+\left\lceil\frac{t((s-2)s!-2(s-1))-2s!-4p}{Dt-2s}\right\rceil .
+\]
+For $n=3m+2$, the published general comparison (Pantone \#34 and Jung
+\#55) has $p_0=m(2m+1)$ and $t_0=2(m^2+m-1)-1/R$.
+The present theorem instead uses $p=p_0+3/(2(R-1))$ and
+$t=2(m^2+m-1)-1/(R-1)$.
+
+For $s\ge16$, write $\delta=1/(R(R-1))$. The difference between the
+unrounded fractions, with the new formula first, is
+\[
+\delta\,\frac{4s!-4s(s-1)-4Dp_0-6R(Dt_0-2s)}
+                   {(Dt-2s)(Dt_0-2s)}.
+\]
+Both denominator factors are positive. The explicit return formula
+gives $R\le s^2/4$: it is either $s$ or the least common multiple of
+two positive integers whose sum is at most $s$.
+Using $p_0<s^2/3$ and $t_0<s^2/2$, the subtraction in the numerator
+is below $s^6$, the denominator product is below $s^8/4$, and
+$\delta\ge16/s^4$. Since $s!>s^6$ and $s!>s^{12}/16$
+for $s\ge16$, the unrounded gain exceeds one. Both factorial
+inequalities hold at $s=16$ and persist by comparing successive ratios.
+Thus the rounded bound strictly improves the published general formula
+for every $n\equiv 2\pmod 3$ with $n\ge17$.
+
+\begin{center}
+\begin{tabular}{r|r|r}
+$n$ & Published general formula & Present bound \\ \hline
+14 & $93{,}891{,}141{,}149$ & $93{,}891{,}141{,}154$ \\
+17 & $377{,}929{,}702{,}570{,}327$ & $377{,}929{,}702{,}570{,}911$ \\
+20 & $2{,}560{,}989{,}430{,}178{,}230{,}297$ & $2{,}560{,}989{,}430{,}180{,}292{,}444$
+\end{tabular}
+\end{center}
+Jung's specialized lower bound at $n=14$ is $93{,}891{,}141{,}157$
+and is not surpassed. No new explicit superpermutation is claimed.
+
+\paragraph{Contributions.}
+Bruno Bucciotti set the research direction, choosing general lower
+bounds over an exhaustive search for particular alphabet sizes.
+OpenAI's ChatGPT assistant developed the new arguments, their Lean
+formalization, and this draft under his direction.
+\end{document}

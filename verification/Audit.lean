@@ -1,0 +1,3 @@
+import AlmanacSolution
+
+#print axioms AlmanacSubmission.improved_general_lower
