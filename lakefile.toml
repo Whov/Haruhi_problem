@@ -1,0 +1,1498 @@
+name = "almanac_submission"
+defaultTargets = ["AlmanacSolution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Action513"
+
+[[lean_lib]]
+name = "Actions536"
+
+[[lean_lib]]
+name = "Actions537"
+
+[[lean_lib]]
+name = "Actual514"
+
+[[lean_lib]]
+name = "ActualPeriod511"
+
+[[lean_lib]]
+name = "ActualY531"
+
+[[lean_lib]]
+name = "Aggregate480"
+
+[[lean_lib]]
+name = "Aggregate509"
+
+[[lean_lib]]
+name = "Algebra512"
+
+[[lean_lib]]
+name = "AllSizes"
+
+[[lean_lib]]
+name = "AllSizesPublished"
+
+[[lean_lib]]
+name = "AlmanacDefs"
+
+[[lean_lib]]
+name = "AlmanacSolution"
+
+[[lean_lib]]
+name = "AlmanacStatement"
+
+[[lean_lib]]
+name = "AltBound"
+
+[[lean_lib]]
+name = "Apply536"
+
+[[lean_lib]]
+name = "Arith536"
+
+[[lean_lib]]
+name = "ArithCell536_1"
+
+[[lean_lib]]
+name = "ArithCell536_2"
+
+[[lean_lib]]
+name = "ArithCell536_3"
+
+[[lean_lib]]
+name = "ArithCoreCell536_4"
+
+[[lean_lib]]
+name = "ArithCoreCell536_5"
+
+[[lean_lib]]
+name = "ArithCoreCell536_6"
+
+[[lean_lib]]
+name = "ArithCoreCell536_7"
+
+[[lean_lib]]
+name = "ArithCoreCell536_8"
+
+[[lean_lib]]
+name = "ArithCoreCell536_9"
+
+[[lean_lib]]
+name = "ArithDefs536"
+
+[[lean_lib]]
+name = "ArithDefs537"
+
+[[lean_lib]]
+name = "Assembly448"
+
+[[lean_lib]]
+name = "Assembly508"
+
+[[lean_lib]]
+name = "Baseline517"
+
+[[lean_lib]]
+name = "Binary501"
+
+[[lean_lib]]
+name = "Candidate509"
+
+[[lean_lib]]
+name = "Cap504"
+
+[[lean_lib]]
+name = "Caps476"
+
+[[lean_lib]]
+name = "Chain472"
+
+[[lean_lib]]
+name = "Chain508"
+
+[[lean_lib]]
+name = "Chain509"
+
+[[lean_lib]]
+name = "ChainHead543"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Chart511"
+
+[[lean_lib]]
+name = "Chart535"
+
+[[lean_lib]]
+name = "Chart549"
+
+[[lean_lib]]
+name = "Chart550"
+
+[[lean_lib]]
+name = "ChartBridge513"
+
+[[lean_lib]]
+name = "ChartTransfer513"
+
+[[lean_lib]]
+name = "CollisionExamples"
+
+[[lean_lib]]
+name = "CollisionFormula"
+
+[[lean_lib]]
+name = "Combined545"
+
+[[lean_lib]]
+name = "CombinedLower528"
+
+[[lean_lib]]
+name = "Compare515"
+
+[[lean_lib]]
+name = "Compare516"
+
+[[lean_lib]]
+name = "Compare530"
+
+[[lean_lib]]
+name = "Compare543"
+
+[[lean_lib]]
+name = "CompareFamily545"
+
+[[lean_lib]]
+name = "Comparison520"
+
+[[lean_lib]]
+name = "ComparisonMath526"
+
+[[lean_lib]]
+name = "CompleteEscape461"
+
+[[lean_lib]]
+name = "Controls509"
+
+[[lean_lib]]
+name = "CoordFamily539"
+
+[[lean_lib]]
+name = "Coordinate536"
+
+[[lean_lib]]
+name = "Coordinate537"
+
+[[lean_lib]]
+name = "Crop450"
+
+[[lean_lib]]
+name = "CropGroup512"
+
+[[lean_lib]]
+name = "CropTable465"
+
+[[lean_lib]]
+name = "Crops513"
+
+[[lean_lib]]
+name = "CutPayment"
+
+[[lean_lib]]
+name = "Cuts484"
+
+[[lean_lib]]
+name = "CycleSteps512"
+
+[[lean_lib]]
+name = "Cycles511"
+
+[[lean_lib]]
+name = "Defect464"
+
+[[lean_lib]]
+name = "DefectDefs512"
+
+[[lean_lib]]
+name = "Defects513"
+
+[[lean_lib]]
+name = "Deficit462"
+
+[[lean_lib]]
+name = "DirectE513"
+
+[[lean_lib]]
+name = "Directed15_526"
+
+[[lean_lib]]
+name = "DirectedCompare526"
+
+[[lean_lib]]
+name = "DirectedFragment"
+
+[[lean_lib]]
+name = "DirectedLedger526"
+
+[[lean_lib]]
+name = "DirectedLedger548"
+
+[[lean_lib]]
+name = "DirectedPacking"
+
+[[lean_lib]]
+name = "DirectedReturn526"
+
+[[lean_lib]]
+name = "DirectedScore"
+
+[[lean_lib]]
+name = "DirectedWord526"
+
+[[lean_lib]]
+name = "DirectedWord548"
+
+[[lean_lib]]
+name = "Endpoint466"
+
+[[lean_lib]]
+name = "Entry534"
+
+[[lean_lib]]
+name = "Entry535"
+
+[[lean_lib]]
+name = "Entry539"
+
+[[lean_lib]]
+name = "Entry543"
+
+[[lean_lib]]
+name = "Entry549"
+
+[[lean_lib]]
+name = "Entry550"
+
+[[lean_lib]]
+name = "Entry551"
+
+[[lean_lib]]
+name = "EntryFamily544"
+
+[[lean_lib]]
+name = "EntryOdd544"
+
+[[lean_lib]]
+name = "Escape460"
+
+[[lean_lib]]
+name = "Exact543"
+
+[[lean_lib]]
+name = "ExactFamily545"
+
+[[lean_lib]]
+name = "ExtendPeriod511"
+
+[[lean_lib]]
+name = "Extra494"
+
+[[lean_lib]]
+name = "Family538"
+
+[[lean_lib]]
+name = "FamilyArith538"
+
+[[lean_lib]]
+name = "FamilyArithCell538_1"
+
+[[lean_lib]]
+name = "FamilyArithCell538_10"
+
+[[lean_lib]]
+name = "FamilyArithCell538_11"
+
+[[lean_lib]]
+name = "FamilyArithCell538_12"
+
+[[lean_lib]]
+name = "FamilyArithCell538_13"
+
+[[lean_lib]]
+name = "FamilyArithCell538_2"
+
+[[lean_lib]]
+name = "FamilyArithCell538_3"
+
+[[lean_lib]]
+name = "FamilyArithCell538_4"
+
+[[lean_lib]]
+name = "FamilyArithCell538_5"
+
+[[lean_lib]]
+name = "FamilyArithCell538_6"
+
+[[lean_lib]]
+name = "FamilyArithCell538_7"
+
+[[lean_lib]]
+name = "FamilyArithCell538_8"
+
+[[lean_lib]]
+name = "FamilyArithCell538_9"
+
+[[lean_lib]]
+name = "FamilyArithDefs538"
+
+[[lean_lib]]
+name = "Fast535"
+
+[[lean_lib]]
+name = "FiniteCertificates"
+
+[[lean_lib]]
+name = "FinitePrefixReturns"
+
+[[lean_lib]]
+name = "FixedHeld447"
+
+[[lean_lib]]
+name = "Flank530"
+
+[[lean_lib]]
+name = "Flatten487"
+
+[[lean_lib]]
+name = "Formula520"
+
+[[lean_lib]]
+name = "FourSwap512"
+
+[[lean_lib]]
+name = "FrozenStatement"
+
+[[lean_lib]]
+name = "Gap502"
+
+[[lean_lib]]
+name = "Gate16_551"
+
+[[lean_lib]]
+name = "GateLedger548"
+
+[[lean_lib]]
+name = "GateRank548"
+
+[[lean_lib]]
+name = "General515"
+
+[[lean_lib]]
+name = "General534"
+
+[[lean_lib]]
+name = "General535"
+
+[[lean_lib]]
+name = "General539"
+
+[[lean_lib]]
+name = "General543"
+
+[[lean_lib]]
+name = "GeneralFamily544"
+
+[[lean_lib]]
+name = "GeneralOdd544"
+
+[[lean_lib]]
+name = "GeneralThree"
+
+[[lean_lib]]
+name = "Geometry13"
+
+[[lean_lib]]
+name = "Geometry16"
+
+[[lean_lib]]
+name = "Geometry448"
+
+[[lean_lib]]
+name = "Grammar483"
+
+[[lean_lib]]
+name = "Group530"
+
+[[lean_lib]]
+name = "Group536"
+
+[[lean_lib]]
+name = "Group549"
+
+[[lean_lib]]
+name = "HeadYCount544"
+
+[[lean_lib]]
+name = "Headed543"
+
+[[lean_lib]]
+name = "Hit535"
+
+[[lean_lib]]
+name = "Hunter"
+roots = []
+globs = ["Hunter.Appendix", "Hunter.Bounds", "Hunter.Defs", "Hunter.Graph", "Hunter.Paper", "Hunter.Paths", "Hunter.Pointwise", "Hunter.ProofsAssembly", "Hunter.ProofsB2", "Hunter.ProofsCascade", "Hunter.ProofsChart", "Hunter.ProofsChartEq", "Hunter.ProofsClose", "Hunter.ProofsClosure3", "Hunter.ProofsConfinement", "Hunter.ProofsDeficit", "Hunter.ProofsEndgame", "Hunter.ProofsExcess", "Hunter.ProofsExitless", "Hunter.ProofsFill", "Hunter.ProofsFillPath", "Hunter.ProofsFinal", "Hunter.ProofsFinale", "Hunter.ProofsGB2", "Hunter.ProofsGreedy", "Hunter.ProofsGreedy2", "Hunter.ProofsHeadline", "Hunter.ProofsHrev", "Hunter.ProofsInduction", "Hunter.ProofsLanding", "Hunter.ProofsLast", "Hunter.ProofsLedger", "Hunter.ProofsLedger2", "Hunter.ProofsLink2", "Hunter.ProofsLstar", "Hunter.ProofsM1", "Hunter.ProofsMF", "Hunter.ProofsMeta", "Hunter.ProofsMeta2", "Hunter.ProofsMeta3", "Hunter.ProofsMeta4", "Hunter.ProofsMeta5", "Hunter.ProofsMeta6", "Hunter.ProofsMeta7", "Hunter.ProofsMeta8", "Hunter.ProofsMore", "Hunter.ProofsPathrule", "Hunter.ProofsPhi", "Hunter.ProofsPotential", "Hunter.ProofsProfile", "Hunter.ProofsPu", "Hunter.ProofsQED", "Hunter.ProofsRFrame", "Hunter.ProofsRecursion", "Hunter.ProofsReductions", "Hunter.ProofsRigid", "Hunter.ProofsRigidity2", "Hunter.ProofsRunExtract", "Hunter.ProofsSPrime", "Hunter.ProofsSpine", "Hunter.ProofsStructure", "Hunter.ProofsSynthesis", "Hunter.ProofsTail", "Hunter.ProofsTheorem", "Hunter.ProofsUnwind", "Hunter.ProofsUnwind2", "Hunter.ProofsUnwind3", "Hunter.ProofsUnwind4", "Hunter.ProofsWP", "Hunter.ProofsWalk", "Hunter.ProofsWindow", "Hunter.Refutations", "Hunter.Statements", "Hunter.Transform", "Hunter.Words"]
+
+[[lean_lib]]
+name = "Index513"
+
+[[lean_lib]]
+name = "Interface513"
+
+[[lean_lib]]
+name = "Interior511"
+
+[[lean_lib]]
+name = "InteriorCut"
+
+[[lean_lib]]
+name = "Inverse511"
+
+[[lean_lib]]
+name = "Join471"
+
+[[lean_lib]]
+name = "Lean435Compatibility"
+
+[[lean_lib]]
+name = "Ledger465"
+
+[[lean_lib]]
+name = "Ledger530"
+
+[[lean_lib]]
+name = "Ledger549"
+
+[[lean_lib]]
+name = "LedgerFit525"
+
+[[lean_lib]]
+name = "Literal470"
+
+[[lean_lib]]
+name = "Literal485"
+
+[[lean_lib]]
+name = "LiteralY531"
+
+[[lean_lib]]
+name = "Local477"
+
+[[lean_lib]]
+name = "LocalRates510"
+
+[[lean_lib]]
+name = "LocalRows486"
+
+[[lean_lib]]
+name = "Loss549"
+
+[[lean_lib]]
+name = "LowerBounds"
+roots = []
+globs = ["LowerBounds.ChainCapacityB", "LowerBounds.ChainCapacityC", "LowerBounds.ComponentCapacityB", "LowerBounds.ComponentCapacityC", "LowerBounds.DeficitOne", "LowerBounds.LemmaZ", "LowerBounds.LemmaZC", "LowerBounds.SBridge", "LowerBounds.SBridgeChain", "LowerBounds.SBridgePath", "LowerBounds.SBridgeTheoremC", "LowerBounds.SModel", "LowerBounds.SModelDef", "LowerBounds.SSearch", "LowerBounds.SSound", "LowerBounds.SWord", "LowerBounds.TheoremA", "LowerBounds.TheoremBCore", "LowerBounds.TheoremC", "LowerBounds.TheoremCCore", "LowerBounds.TheoremCWords"]
+
+[[lean_lib]]
+name = "LowerChallenge"
+
+[[lean_lib]]
+name = "Macro496"
+
+[[lean_lib]]
+name = "MaxRun479"
+
+[[lean_lib]]
+name = "Mixed535"
+
+[[lean_lib]]
+name = "MixedActual"
+
+[[lean_lib]]
+name = "MixedChunkTransfer"
+
+[[lean_lib]]
+name = "MixedCoordinates"
+
+[[lean_lib]]
+name = "MixedFinish"
+
+[[lean_lib]]
+name = "MixedHit23537"
+
+[[lean_lib]]
+name = "MixedHit535"
+
+[[lean_lib]]
+name = "MixedLedger"
+
+[[lean_lib]]
+name = "MixedPack"
+
+[[lean_lib]]
+name = "MixedPatterns"
+
+[[lean_lib]]
+name = "MixedPrice"
+
+[[lean_lib]]
+name = "MixedRunAccount"
+
+[[lean_lib]]
+name = "MixedUnit"
+
+[[lean_lib]]
+name = "ModTwo450"
+
+[[lean_lib]]
+name = "ModelValues513"
+
+[[lean_lib]]
+name = "NatCeil517"
+
+[[lean_lib]]
+name = "NoTrunc517"
+
+[[lean_lib]]
+name = "Normalize517"
+
+[[lean_lib]]
+name = "OddFinite545"
+
+[[lean_lib]]
+name = "Old551"
+
+[[lean_lib]]
+name = "One490"
+
+[[lean_lib]]
+name = "OrderBound526"
+
+[[lean_lib]]
+name = "Orders513"
+
+[[lean_lib]]
+name = "Pack474"
+
+[[lean_lib]]
+name = "PaidActual523"
+
+[[lean_lib]]
+name = "PaidBranch"
+
+[[lean_lib]]
+name = "PaidBranchEntry"
+
+[[lean_lib]]
+name = "PaidBranchFinish"
+
+[[lean_lib]]
+name = "PaidGroupActual"
+
+[[lean_lib]]
+name = "PaidGroupSplit"
+
+[[lean_lib]]
+name = "PaidGroups"
+
+[[lean_lib]]
+name = "PaidInterface"
+
+[[lean_lib]]
+name = "PaidLocal523"
+
+[[lean_lib]]
+name = "PaidMotif"
+
+[[lean_lib]]
+name = "PaidMotifFinite"
+
+[[lean_lib]]
+name = "PaidRound524"
+
+[[lean_lib]]
+name = "PaidSlope524"
+
+[[lean_lib]]
+name = "PaidSplitLedger"
+
+[[lean_lib]]
+name = "PaidTwo"
+
+[[lean_lib]]
+name = "PaidUniform524"
+
+[[lean_lib]]
+name = "PaidWholeLedger"
+
+[[lean_lib]]
+name = "Pair497"
+
+[[lean_lib]]
+name = "ParityGroupCount"
+
+[[lean_lib]]
+name = "ParityLedger546"
+
+[[lean_lib]]
+name = "Parse503"
+
+[[lean_lib]]
+name = "Partition467"
+
+[[lean_lib]]
+name = "PathTable531"
+
+[[lean_lib]]
+name = "Period448"
+
+[[lean_lib]]
+name = "PeriodCompare517"
+
+[[lean_lib]]
+name = "PeriodTable464"
+
+[[lean_lib]]
+name = "Phase511"
+
+[[lean_lib]]
+name = "Portfolio551"
+
+[[lean_lib]]
+name = "Predecessor512"
+
+[[lean_lib]]
+name = "PreimageChain"
+roots = []
+globs = ["PreimageChain.ActualChainCapacity", "PreimageChain.ActualComponentCapacity", "PreimageChain.ActualGapProfile", "PreimageChain.ActualPrimitiveStability", "PreimageChain.ChainCapacity", "PreimageChain.ChainGraph", "PreimageChain.ChainRouteCosts", "PreimageChain.ChainRoutes", "PreimageChain.ComponentEndpointRigidity", "PreimageChain.ComponentGeometry", "PreimageChain.ComponentIdentity", "PreimageChain.ComponentMatching", "PreimageChain.ComponentPaths", "PreimageChain.ComponentPortalChains", "PreimageChain.DeficitRuns", "PreimageChain.DistinguishedSumAlgebra", "PreimageChain.EdgePartition", "PreimageChain.FullGapRun", "PreimageChain.FullGapRunStable", "PreimageChain.FullRunExtraction", "PreimageChain.GapCapacity", "PreimageChain.GapGeometryAssembly", "PreimageChain.GapRunWitnessConstruction", "PreimageChain.LayerCorrectionAlgebra", "PreimageChain.Layerwise", "PreimageChain.Limitations", "PreimageChain.Main", "PreimageChain.MaximalRunCollision", "PreimageChain.Numerics", "PreimageChain.Parameters", "PreimageChain.PathwiseActualB2Core", "PreimageChain.PathwiseAssemblyCore", "PreimageChain.PathwiseBaseline", "PreimageChain.PathwiseBaselineArithmetic", "PreimageChain.PathwiseBaselineCore", "PreimageChain.PathwiseDistinguishedCore", "PreimageChain.PathwiseFinalCore", "PreimageChain.PathwiseGInnerCore", "PreimageChain.PathwiseHighEntryCore", "PreimageChain.PathwiseLayerBudgetArithmetic", "PreimageChain.PathwiseLayerCore", "PreimageChain.PathwisePaymentCore", "PreimageChain.PathwisePivotCore", "PreimageChain.PathwisePivotDefs", "PreimageChain.PathwisePivotRatioCore", "PreimageChain.PathwisePortalCertificateCore", "PreimageChain.PathwisePortalCostCore", "PreimageChain.PathwisePortalCountArithmetic", "PreimageChain.PathwisePortalCountCore", "PreimageChain.PathwisePortalNoTerminalPaymentCore", "PreimageChain.PathwisePortalNoTerminalZeroCore", "PreimageChain.PathwisePortalSourceCore", "PreimageChain.PathwisePortalSourceRigidityCore", "PreimageChain.PathwisePortalTargetsCore", "PreimageChain.PathwisePortalTerminalPaymentCore", "PreimageChain.PathwisePortalTerminalZeroCore", "PreimageChain.PiRelaxation", "PreimageChain.PieceGapPartition", "PreimageChain.PortalAssignment", "PreimageChain.PortalCapacity", "PreimageChain.PortalCapacityOneCore", "PreimageChain.PortalCoordinates", "PreimageChain.PortalCoverageAlgebra", "PreimageChain.PortalGeometry", "PreimageChain.PortalPaymentArithmetic", "PreimageChain.PreimageIdentity", "PreimageChain.ProfileAssembly", "PreimageChain.RootBiasedArgmaxNat", "PreimageChain.RotationProgress", "PreimageChain.ShortestRouteBridge", "PreimageChain.ShortestRoutes", "PreimageChain.StandardEndpointBudget", "PreimageChain.TerminalPortal", "PreimageChain.WeightTwo", "PreimageChain.ZeroCostRoutes"]
+
+[[lean_lib]]
+name = "Price506"
+
+[[lean_lib]]
+name = "Price509"
+
+[[lean_lib]]
+name = "Price515"
+
+[[lean_lib]]
+name = "Price534"
+
+[[lean_lib]]
+name = "Price535"
+
+[[lean_lib]]
+name = "Price539"
+
+[[lean_lib]]
+name = "Price543"
+
+[[lean_lib]]
+name = "PriceClass525"
+
+[[lean_lib]]
+name = "PriceFamily544"
+
+[[lean_lib]]
+name = "PriceOdd544"
+
+[[lean_lib]]
+name = "Priced478"
+
+[[lean_lib]]
+name = "Public530"
+
+[[lean_lib]]
+name = "Public65520"
+
+[[lean_lib]]
+name = "PublishedCompare"
+
+[[lean_lib]]
+name = "Pure23538"
+
+[[lean_lib]]
+name = "Pure538"
+
+[[lean_lib]]
+name = "RateCompare517"
+
+[[lean_lib]]
+name = "Rates514"
+
+[[lean_lib]]
+name = "RefinedLowerChallenge"
+
+[[lean_lib]]
+name = "Return514"
+
+[[lean_lib]]
+name = "ReturnOneAnchors"
+
+[[lean_lib]]
+name = "ReturnOneDescent"
+
+[[lean_lib]]
+name = "ReturnOneMap"
+
+[[lean_lib]]
+name = "Returns525"
+
+[[lean_lib]]
+name = "Run507"
+
+[[lean_lib]]
+name = "Run509"
+
+[[lean_lib]]
+name = "Samples548"
+
+[[lean_lib]]
+name = "ScalarDefs531"
+
+[[lean_lib]]
+name = "ScalarFamily538"
+
+[[lean_lib]]
+name = "Seam488"
+
+[[lean_lib]]
+name = "Short511"
+
+[[lean_lib]]
+name = "Slope549"
+
+[[lean_lib]]
+name = "Slope550"
+
+[[lean_lib]]
+name = "SlotGeometry"
+
+[[lean_lib]]
+name = "Slots538"
+
+[[lean_lib]]
+name = "SourceThreshold547"
+
+[[lean_lib]]
+name = "Spacing468"
+
+[[lean_lib]]
+name = "Spine473"
+
+[[lean_lib]]
+name = "SquareCharts"
+
+[[lean_lib]]
+name = "SquareEntry"
+
+[[lean_lib]]
+name = "Standalone521"
+
+[[lean_lib]]
+name = "Stream495"
+
+[[lean_lib]]
+name = "Strict532"
+
+[[lean_lib]]
+name = "StrictCompare"
+
+[[lean_lib]]
+name = "StrongGate547"
+
+[[lean_lib]]
+name = "SuccessorPayment551"
+
+[[lean_lib]]
+name = "Superperm"
+roots = []
+globs = ["Superperm.Bridge", "Superperm.BridgeCore"]
+
+[[lean_lib]]
+name = "SuperpermutationLowerBound"
+roots = []
+globs = ["SuperpermutationLowerBound.Foundation.FiniteDigraph", "SuperpermutationLowerBound.Foundation.Graph", "SuperpermutationLowerBound.Foundation.Words", "SuperpermutationLowerBound.Refinement.ChainEncoding", "SuperpermutationLowerBound.Refinement.ChainFactors", "SuperpermutationLowerBound.Refinement.ChainPacking", "SuperpermutationLowerBound.Refinement.ChainPackingCounts", "SuperpermutationLowerBound.Refinement.ChainPackingPairing", "SuperpermutationLowerBound.Refinement.ChainPackingUniversal", "SuperpermutationLowerBound.Refinement.ChainPatterns", "SuperpermutationLowerBound.Refinement.ChainTrapEncoding", "SuperpermutationLowerBound.Refinement.Definitions", "SuperpermutationLowerBound.Refinement.EndpointBounds", "SuperpermutationLowerBound.Refinement.ForestAssembly", "SuperpermutationLowerBound.Refinement.ForestCapacity", "SuperpermutationLowerBound.Refinement.ForestFoundation", "SuperpermutationLowerBound.Refinement.ForestIncidence", "SuperpermutationLowerBound.Refinement.ForestResidual", "SuperpermutationLowerBound.Refinement.GeometryAlgebraicTraps", "SuperpermutationLowerBound.Refinement.GeometryBasic", "SuperpermutationLowerBound.Refinement.GeometryCellWord", "SuperpermutationLowerBound.Refinement.GeometryCells", "SuperpermutationLowerBound.Refinement.GeometryCoordinates", "SuperpermutationLowerBound.Refinement.GeometryFullChart", "SuperpermutationLowerBound.Refinement.GeometryIntervals", "SuperpermutationLowerBound.Refinement.GeometryPacking", "SuperpermutationLowerBound.Refinement.GeometryPatternCells", "SuperpermutationLowerBound.Refinement.GeometryPatternIncoming", "SuperpermutationLowerBound.Refinement.GeometryPatterns", "SuperpermutationLowerBound.Refinement.GeometryPureUniversal", "SuperpermutationLowerBound.Refinement.GeometryReturnCollision", "SuperpermutationLowerBound.Refinement.GeometryTerminalTraps", "SuperpermutationLowerBound.Refinement.GeometryWordIndices", "SuperpermutationLowerBound.Refinement.Parameters", "SuperpermutationLowerBound.Refinement.ReflectionBasic", "SuperpermutationLowerBound.Refinement.ReflectionLists", "SuperpermutationLowerBound.Refinement.ReflectionPath", "SuperpermutationLowerBound.Refinement.ReflectionTraps", "SuperpermutationLowerBound.Refinement.ReturnCycleShift", "SuperpermutationLowerBound.Refinement.ReturnEntries", "SuperpermutationLowerBound.Refinement.ReturnGeometry", "SuperpermutationLowerBound.Refinement.ReturnLocalCollisions", "SuperpermutationLowerBound.Refinement.ReturnMaps", "SuperpermutationLowerBound.Refinement.ReturnNormalization", "SuperpermutationLowerBound.Refinement.ReturnNormalizationPatterns", "SuperpermutationLowerBound.Refinement.ReturnPacking", "SuperpermutationLowerBound.Refinement.ReturnPeriod", "SuperpermutationLowerBound.Refinement.ReturnResidueOne", "SuperpermutationLowerBound.Refinement.ReturnResidueOneGeometry", "SuperpermutationLowerBound.Refinement.ReturnResidueTwo", "SuperpermutationLowerBound.Refinement.ReturnResidueTwoGeometry", "SuperpermutationLowerBound.Refinement.ReturnTerminal", "SuperpermutationLowerBound.Refinement.ReturnUniversal", "SuperpermutationLowerBound.Refinement.ScalarAlgebra", "SuperpermutationLowerBound.Refinement.ScalarClusters", "SuperpermutationLowerBound.Refinement.ScalarCore", "SuperpermutationLowerBound.Refinement.ScalarSequence", "SuperpermutationLowerBound.Refinement.WordBound", "SuperpermutationLowerBound.Section01.Blocks", "SuperpermutationLowerBound.Section01.Overlap", "SuperpermutationLowerBound.Section01.Paths", "SuperpermutationLowerBound.Section02.ForestTransformation", "SuperpermutationLowerBound.Section02.PathForest", "SuperpermutationLowerBound.Section03.ReducedPaths", "SuperpermutationLowerBound.Section04.Doors", "SuperpermutationLowerBound.Section04.Runs", "SuperpermutationLowerBound.Section04.TwoLoops", "SuperpermutationLowerBound.Section05.FullRunChart", "SuperpermutationLowerBound.Section05.LegalDeficits", "SuperpermutationLowerBound.Section05.SatelliteCalculus", "SuperpermutationLowerBound.Section06.Charging", "SuperpermutationLowerBound.Section06.DeficitFunction", "SuperpermutationLowerBound.Section06.Exact", "SuperpermutationLowerBound.Section06.TerminalNonfull", "SuperpermutationLowerBound.Section06.Witnesses", "SuperpermutationLowerBound.Section07.EndpointDeficits", "SuperpermutationLowerBound.Section08.ComponentCapacity", "SuperpermutationLowerBound.Section09.ResidualInequality", "SuperpermutationLowerBound.Section10.AbsorptionPieces", "SuperpermutationLowerBound.Section10.Assembly", "SuperpermutationLowerBound.Section10.SurplusRows", "SuperpermutationLowerBound.Section11.MainBound"]
+
+[[lean_lib]]
+name = "Switch449"
+
+[[lean_lib]]
+name = "Tariff509"
+
+[[lean_lib]]
+name = "TightBound"
+
+[[lean_lib]]
+name = "TightGeneral"
+
+[[lean_lib]]
+name = "TightLedger547"
+
+[[lean_lib]]
+name = "TightMain"
+
+[[lean_lib]]
+name = "TileLedger526"
+
+[[lean_lib]]
+name = "Toll530"
+
+[[lean_lib]]
+name = "Trace500"
+
+[[lean_lib]]
+name = "Transport511"
+
+[[lean_lib]]
+name = "Transport531"
+
+[[lean_lib]]
+name = "Transport535"
+
+[[lean_lib]]
+name = "Transport537"
+
+[[lean_lib]]
+name = "Transport538"
+
+[[lean_lib]]
+name = "TransportOdd544"
+
+[[lean_lib]]
+name = "Twist549"
+
+[[lean_lib]]
+name = "Twist550"
+
+[[lean_lib]]
+name = "Two491"
+
+[[lean_lib]]
+name = "TwoSidedActual"
+
+[[lean_lib]]
+name = "TwoSidedEntry"
+
+[[lean_lib]]
+name = "TwoSidedFinish"
+
+[[lean_lib]]
+name = "TwoSidedLedger"
+
+[[lean_lib]]
+name = "TwoSidedPatterns"
+
+[[lean_lib]]
+name = "TwoSidedPrice"
+
+[[lean_lib]]
+name = "TwoSidedRun"
+
+[[lean_lib]]
+name = "TwoSidedSlots"
+
+[[lean_lib]]
+name = "TwoSidedTransfer"
+
+[[lean_lib]]
+name = "Uniform543"
+
+[[lean_lib]]
+name = "UniformOdd545"
+
+[[lean_lib]]
+name = "Weighted511"
+
+[[lean_lib]]
+name = "Well498"
+
+[[lean_lib]]
+name = "Window482"
+
+[[lean_lib]]
+name = "Window489"
+
+[[lean_lib]]
+name = "Window509"
+
+[[lean_lib]]
+name = "Word530"
+
+[[lean_lib]]
+name = "Word549"
+
+[[lean_lib]]
+name = "Word550"
+
+[[lean_lib]]
+name = "WordPrice525"
+
+[[lean_lib]]
+name = "Words513"
+
+[[lean_lib]]
+name = "XChart513"
+
+[[lean_lib]]
+name = "YChart513"
+
+[[lean_lib]]
+name = "YOrders513"
+
+[[lean_lib]]
+name = "Zero492"
+
+[[lean_lib]]
+name = "ZeroLedger525"
+
+[[lean_lib]]
+name = "alternation"
+roots = []
+globs = ["alternation.ActualPacking", "alternation.AlternatingActualReturn", "alternation.AlternatingFactors", "alternation.AlternatingReturnAlgebra", "alternation.AlternatingStrings", "alternation.AlternationPayment", "alternation.CircleCoordinates", "alternation.InteriorLosses", "alternation.OneActualPacking", "alternation.OneActualReturn", "alternation.OneAnchorCycles", "alternation.SquareLocations"]
+
+[[lean_lib]]
+name = "bridge"
+roots = []
+globs = ["bridge.FrozenBounds", "bridge.FrozenEvaluations", "bridge.FrozenNine", "bridge.FrozenOne", "bridge.FrozenPacking", "bridge.FrozenParameters", "bridge.FrozenTwo", "bridge.FrozenZero", "bridge.GenericTransfer", "bridge.InheritedCheck", "bridge.NineGroup", "bridge.NineReturn", "bridge.Normalization", "bridge.NumericalEvaluations", "bridge.ParameterGates", "bridge.ReturnPositivity", "bridge.ReturnZeroMap", "bridge.ReturnZeroOrder"]
+
+[[lean_lib]]
+name = "pairs"
+roots = []
+globs = ["pairs.ActualOne", "pairs.ActualSquare", "pairs.ChunkClassification", "pairs.ChunkPayment", "pairs.CompletedFactors", "pairs.GreedyChunks", "pairs.GreedyLocal", "pairs.InteriorFullRuns", "pairs.PaidNine", "pairs.PaidOne", "pairs.PaidTiles", "pairs.PeriodicReturns", "pairs.SquareComparison", "pairs.SquareMap", "pairs.TwoClassification", "pairs.TwoLocal", "pairs.VerifiedOne"]
+
+[[lean_lib]]
+name = "Cap19_552"
+
+[[lean_lib]]
+name = "Cap22_552"
+
+[[lean_lib]]
+name = "Cap25_552"
+
+[[lean_lib]]
+name = "DoubleGate552"
+
+[[lean_lib]]
+name = "DoublePayment552"
+
+[[lean_lib]]
+name = "DoubleWitness552"
+
+[[lean_lib]]
+name = "Endpoints552"
+
+[[lean_lib]]
+name = "LiteralCaps552"
+
+[[lean_lib]]
+name = "PortfolioPatch552"
+
+[[lean_lib]]
+name = "SmallGroup552"
+
+[[lean_lib]]
+name = "SmallLedger552"
+
+[[lean_lib]]
+name = "SmallWord552"
+
+[[lean_lib]]
+name = "UniformDouble552"
+
+[[lean_lib]]
+name = "AxiomAudit553"
+
+[[lean_lib]]
+name = "UniformSlot553"
+
+[[lean_lib]]
+name = "UniformIndex553"
+
+[[lean_lib]]
+name = "UniformCap553"
+
+[[lean_lib]]
+name = "UniformReturn553"
+
+[[lean_lib]]
+name = "UniformSamples553"
+
+[[lean_lib]]
+name = "UniformSlope553"
+
+[[lean_lib]]
+name = "UniformGain553"
+
+[[lean_lib]]
+name = "UniformGeometry553"
+
+[[lean_lib]]
+name = "UniformSlotBase553"
+
+[[lean_lib]]
+name = "UniformSlotPart0553"
+
+[[lean_lib]]
+name = "UniformSlotPart1553"
+
+[[lean_lib]]
+name = "UniformSlotPart2553"
+
+[[lean_lib]]
+name = "UniformSlotPart3553"
+
+[[lean_lib]]
+name = "UniformSlotPart4553"
+
+[[lean_lib]]
+name = "AxiomAudit554"
+
+[[lean_lib]]
+name = "CircleDeck554"
+
+[[lean_lib]]
+name = "Deck554"
+
+[[lean_lib]]
+name = "FallbackGain554"
+
+[[lean_lib]]
+name = "FallbackSlope554"
+
+[[lean_lib]]
+name = "TwoGain554"
+
+[[lean_lib]]
+name = "TwoShort554"
+
+[[lean_lib]]
+name = "TwoShortAlgebra554"
+
+[[lean_lib]]
+name = "TwoShortCert554"
+
+[[lean_lib]]
+name = "TwoShortWord554"
+
+[[lean_lib]]
+name = "TwoSlope554"
+
+[[lean_lib]]
+name = "ActualLedger559"
+
+[[lean_lib]]
+name = "Audit558"
+
+[[lean_lib]]
+name = "AxiomAudit559"
+
+[[lean_lib]]
+name = "Boundary559"
+
+[[lean_lib]]
+name = "Bridge559"
+
+[[lean_lib]]
+name = "Chart558"
+
+[[lean_lib]]
+name = "ChunkCode559"
+
+[[lean_lib]]
+name = "Clean558"
+
+[[lean_lib]]
+name = "Density558"
+
+[[lean_lib]]
+name = "Exact559"
+
+[[lean_lib]]
+name = "Exclusions558"
+
+[[lean_lib]]
+name = "G5"
+
+[[lean_lib]]
+name = "G6"
+
+[[lean_lib]]
+name = "Ledger558"
+
+[[lean_lib]]
+name = "Literal559"
+
+[[lean_lib]]
+name = "P5_0"
+
+[[lean_lib]]
+name = "P5_1"
+
+[[lean_lib]]
+name = "P5_2"
+
+[[lean_lib]]
+name = "P5_3"
+
+[[lean_lib]]
+name = "P5_4"
+
+[[lean_lib]]
+name = "P5_5"
+
+[[lean_lib]]
+name = "P5_6"
+
+[[lean_lib]]
+name = "P5_7"
+
+[[lean_lib]]
+name = "P6_0"
+
+[[lean_lib]]
+name = "P6_1"
+
+[[lean_lib]]
+name = "P6_2"
+
+[[lean_lib]]
+name = "P6_3"
+
+[[lean_lib]]
+name = "P6_4"
+
+[[lean_lib]]
+name = "P6_5"
+
+[[lean_lib]]
+name = "P6_6"
+
+[[lean_lib]]
+name = "P6_7"
+
+[[lean_lib]]
+name = "P6_8"
+
+[[lean_lib]]
+name = "Portfolio558"
+
+[[lean_lib]]
+name = "Prefix558"
+
+[[lean_lib]]
+name = "Price558"
+
+[[lean_lib]]
+name = "Stitch559"
+
+[[lean_lib]]
+name = "W5_0"
+
+[[lean_lib]]
+name = "W5_1"
+
+[[lean_lib]]
+name = "W5_2"
+
+[[lean_lib]]
+name = "W5_3"
+
+[[lean_lib]]
+name = "W5_4"
+
+[[lean_lib]]
+name = "W5_5"
+
+[[lean_lib]]
+name = "W5_6"
+
+[[lean_lib]]
+name = "W5_7"
+
+[[lean_lib]]
+name = "W6_0"
+
+[[lean_lib]]
+name = "W6_1"
+
+[[lean_lib]]
+name = "W6_2"
+
+[[lean_lib]]
+name = "W6_3"
+
+[[lean_lib]]
+name = "W6_4"
+
+[[lean_lib]]
+name = "W6_5"
+
+[[lean_lib]]
+name = "W6_6"
+
+[[lean_lib]]
+name = "W6_7"
+
+[[lean_lib]]
+name = "W6_8"
+
+[[lean_lib]]
+name = "Whole559"
+
+[[lean_lib]]
+name = "Word559"
+
+[[lean_lib]]
+name = "Budget565"
+
+[[lean_lib]]
+name = "Compare565"
+
+[[lean_lib]]
+name = "Entry565"
+
+[[lean_lib]]
+name = "EvenHead565"
+
+[[lean_lib]]
+name = "Exact565"
+
+[[lean_lib]]
+name = "Fallback565"
+
+[[lean_lib]]
+name = "FallbackCompare565"
+
+[[lean_lib]]
+name = "Future565"
+
+[[lean_lib]]
+name = "General565"
+
+[[lean_lib]]
+name = "OddCompare566"
+
+[[lean_lib]]
+name = "OddEntry566"
+
+[[lean_lib]]
+name = "OddExact566"
+
+[[lean_lib]]
+name = "OddFallback566"
+
+[[lean_lib]]
+name = "OddFallbackCompare566"
+
+[[lean_lib]]
+name = "OddGeneral566"
+
+[[lean_lib]]
+name = "OddHead566"
+
+[[lean_lib]]
+name = "OddPrice566"
+
+[[lean_lib]]
+name = "Price565"
+
+[[lean_lib]]
+name = "Unified566"
+
+[[lean_lib]]
+name = "Uniform565"
+
+[[lean_lib]]
+name = "Audit569"
+
+[[lean_lib]]
+name = "AxiomAudit569"
+
+[[lean_lib]]
+name = "Density569"
+
+[[lean_lib]]
+name = "Exclusions569"
+
+[[lean_lib]]
+name = "Fast569"
+
+[[lean_lib]]
+name = "Graph569"
+
+[[lean_lib]]
+name = "LedgerCore569"
+
+[[lean_lib]]
+name = "LiteralCore569"
+
+[[lean_lib]]
+name = "Packed569"
+
+[[lean_lib]]
+name = "Repeat569_0"
+
+[[lean_lib]]
+name = "Repeat569_1"
+
+[[lean_lib]]
+name = "Word569"
+
+[[lean_lib]]
+name = "graph569"
+roots = []
+globs = ["graph569.Data", "graph569.P0", "graph569.P1", "graph569.P10", "graph569.P11", "graph569.P12", "graph569.P13", "graph569.P14", "graph569.P15", "graph569.P16", "graph569.P17", "graph569.P18", "graph569.P19", "graph569.P2", "graph569.P20", "graph569.P21", "graph569.P22", "graph569.P23", "graph569.P24", "graph569.P25", "graph569.P26", "graph569.P27", "graph569.P28", "graph569.P29", "graph569.P3", "graph569.P30", "graph569.P31", "graph569.P32", "graph569.P33", "graph569.P34", "graph569.P35", "graph569.P36", "graph569.P4", "graph569.P5", "graph569.P6", "graph569.P7", "graph569.P8", "graph569.P9"]
+
+[[lean_lib]]
+name = "AAction560"
+
+[[lean_lib]]
+name = "AMap560"
+
+[[lean_lib]]
+name = "Algebra560"
+
+[[lean_lib]]
+name = "Arithmetic563"
+
+[[lean_lib]]
+name = "Arithmetic570"
+
+[[lean_lib]]
+name = "Audit571"
+
+[[lean_lib]]
+name = "Clip571"
+
+[[lean_lib]]
+name = "Coord560"
+
+[[lean_lib]]
+name = "Coordinates562X"
+
+[[lean_lib]]
+name = "Coordinates562Y"
+
+[[lean_lib]]
+name = "Cover562"
+
+[[lean_lib]]
+name = "Cuts562"
+
+[[lean_lib]]
+name = "CycleArithmetic560"
+
+[[lean_lib]]
+name = "CycleMap560"
+
+[[lean_lib]]
+name = "DeckIndex560"
+
+[[lean_lib]]
+name = "DeckReturn570"
+
+[[lean_lib]]
+name = "Density563"
+
+[[lean_lib]]
+name = "ForwardPiece560"
+
+[[lean_lib]]
+name = "Gap560"
+
+[[lean_lib]]
+name = "GapClip563"
+
+[[lean_lib]]
+name = "GapProof562"
+
+[[lean_lib]]
+name = "General562"
+
+[[lean_lib]]
+name = "Large562"
+
+[[lean_lib]]
+name = "LedgerHelpers560"
+
+[[lean_lib]]
+name = "Lift563"
+
+[[lean_lib]]
+name = "Lift571"
+
+[[lean_lib]]
+name = "Literal570"
+
+[[lean_lib]]
+name = "LiteralHelpers560"
+
+[[lean_lib]]
+name = "Orbit570"
+
+[[lean_lib]]
+name = "Paired570"
+
+[[lean_lib]]
+name = "Price570"
+
+[[lean_lib]]
+name = "Rates563"
+
+[[lean_lib]]
+name = "Rates571"
+
+[[lean_lib]]
+name = "Return562"
+
+[[lean_lib]]
+name = "Saturation571"
+
+[[lean_lib]]
+name = "Streak571"
+
+[[lean_lib]]
+name = "TaylorCycles560"
+
+[[lean_lib]]
+name = "UniformX560"
+
+[[lean_lib]]
+name = "UniformY560"
+
+[[lean_lib]]
+name = "Whole571"
+
+[[lean_lib]]
+name = "Word571"
+
+[[lean_lib]]
+name = "LowerPortfolio"
+
+[[lean_lib]]
+name = "AuditPortfolio"
+
+[[lean_lib]]
+name = "AlmanacChallenge"
+
+[[lean_lib]]
+name = "ReviewComparison"

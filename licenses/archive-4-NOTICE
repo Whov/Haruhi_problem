@@ -1,0 +1,11 @@
+A lower bound via a divisibility-sensitive alternating-piece return
+Author of the extension: Bruno Bucciotti.
+
+This work builds on Jay Pantone’s chain-return construction (Almanac #34)
+and Jaehun Jung’s alternating-chain bound and Lean formalization (#55).
+It also builds on Bruno Bucciotti’s prior three-branch bound (#65) and
+his paid-motif refinement. The inherited source and third-party notices
+are preserved in licenses/, including dependencies credited to Jakub Halfar
+and his contributors. Those earlier results and formalizations are not claimed
+as new work. OpenAI ChatGPT assisted with the new proof ideas, formalization,
+calculations, and write-up under Bruno Bucciotti’s direction.

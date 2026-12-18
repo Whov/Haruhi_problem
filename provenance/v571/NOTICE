@@ -1,0 +1,19 @@
+Successive tight packets in a superpermutation lower bound
+Author of the extension: Bruno Bucciotti.
+
+Builds on Bucciotti's preceding lower bounds (#65 and v551), Jay Pantone's
+chain-return formalization (#34), Jaehun Jung's alternating-chain proof
+and its Lean formalization (#55), and formalization work by Zach Hunter,
+Uku Raudvere, Xiaolong Liu and Jakub Halfar. The inherited proof, notices
+and licenses are preserved. OpenAI ChatGPT assisted with proof ideas,
+formalization, computation and writing under Bruno Bucciotti's direction.
+
+The constant three-piece cap refines the preceding v549, v550 and v552
+proofs using the same definitions and whole-word endpoint accounting.
+
+The two-piece obstruction and arithmetic progressions extend the v553
+three-piece argument. The rotation/transposition notation builds on
+the previously attributed alternating-chain return analysis.
+
+v571 retains the v563 whole-word transfer and adds the v570 alternating-gap
+return and a new counting argument for both orientations of saturated pairs.

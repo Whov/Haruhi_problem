@@ -1,0 +1,125 @@
+import Slope549
+namespace TwoSlope554
+open Slope549
+set_option maxHeartbeats 1500000
+
+theorem gap (s f b C : ℚ) (hs : 18≤s) (hf : 8*s^11≤f)
+    (hb : 7≤b) (hbs : b≤s) (hC : 9≤C) (hCs : C≤2*s^2) :
+    let V := C-2/3
+    let W := C-1
+    Q s f (2*b-1-1/V) (b+3/2+(25/6)/V) + 1 ≤
+      Q s f (2*b-1-1/W) (b+3/2+(9/2)/W) := by
+  dsimp only
+  let V := C-2/3
+  let W := C-1
+  let δ := 1/(3*V*W)
+  let e := (9/2)*δ+(1/3)/V
+  let t := 2*b-1-1/V
+  let p := b+3/2+(25/6)/V
+  have hV : 8≤V := by dsimp [V]; linarith
+  have hW : 8≤W := by
+    dsimp [W]
+    linarith
+  have hv : 0<V := by linarith
+  have hw : 0<W := by linarith
+  have hδ : 0<δ := by dsimp [δ]; positivity
+  have hvw : 3*V-3*W=1 := by dsimp [V,W]; ring
+  have eq : 1/W = 1/V+δ := by
+    dsimp [δ]
+    field_simp [hv.ne',hw.ne']
+    nlinarith only [hvw]
+  have hVrec : 1/V=3*W*δ := by
+    dsimp [δ]
+    field_simp [hv.ne',hw.ne']
+    <;> ring
+  have he : e≤(5+W)*δ := by
+    have H : (1/3)/V=(1/3)*(3*W*δ) := by
+      rw [div_eq_mul_one_div, hVrec]
+    dsimp only [e]
+    rw [H]
+    nlinarith only [hδ, mul_nonneg hw.le hδ.le]
+  change Q s f t p + 1 ≤ Q s f (2*b-1-1/W) (b+3/2+(9/2)/W)
+  rw [show 2*b-1-1/W = t-δ by dsimp [t]; linarith,
+      show b+3/2+(9/2)/W = p+e by
+        dsimp only [p,e]
+        rw [div_eq_mul_one_div (9/2) W, div_eq_mul_one_div (25/6) V, div_eq_mul_one_div (1/3) V, eq]
+        ring]
+  change Q s f t p+1 ≤ Q s f (t-δ) (p+e)
+  have hD : 3*s≤D s := by unfold D; nlinarith
+  have hDp : 0≤D s := by linarith
+  have hDu : D s≤s^2 := by unfold D; linarith
+  have h2t : 2≤t := by dsimp [t]; linarith [(div_le_one hv).mpr (show 1≤V by linarith)]
+  have h2t' : 2≤t-δ := by
+    have hi : 1/W≤1 := (div_le_one hw).mpr (by linarith)
+    dsimp [t]
+    linarith
+  have htu : t≤2*s := by dsimp [t]; linarith [one_div_nonneg.mpr hv.le]
+  have hpu : p≤2*s := by
+    dsimp [p]
+    linarith [(div_le_one hv).mpr (show 25/6≤V by linarith)]
+  have hp0 : 0≤p := by dsimp [p]; linarith [show 0≤(25/6)/V by positivity]
+  have denPos (u : ℚ) (hu : 2≤u) : 0<den s u := by
+    unfold den
+    nlinarith [mul_le_mul_of_nonneg_left hu hDp]
+  have d0 := denPos t h2t
+  have d1 := denPos (t-δ) h2t'
+  have denUpper (u : ℚ) (hu : 2≤u) (hu' : u≤2*s) : den s u≤2*s^3 := by
+    unfold den
+    nlinarith [mul_le_mul_of_nonneg_right hDu (show 0≤u by linarith),
+      mul_le_mul_of_nonneg_left hu' (sq_nonneg s)]
+  have du := denUpper t h2t htu
+  have dv := denUpper (t-δ) h2t' (by linarith)
+  have hdp : D s*p≤2*s^3 := by
+    nlinarith [mul_le_mul_of_nonneg_right hDu hp0,
+      mul_le_mul_of_nonneg_left hpu (sq_nonneg s)]
+  have hVu : V≤3*s^2 := by dsimp [V]; nlinarith
+  have hWu : W≤2*s^2 := by dsimp [W]; linarith
+  let K := 3*V*W
+  have hK : K ≤ s^5 := by
+    have H : K ≤ 18*s^4 := by
+      dsimp [K]
+      calc
+        _ ≤ (3*(3*s^2))*(2*s^2) :=
+          mul_le_mul (by linarith : 3*V≤3*(3*s^2)) hWu hw.le (by positivity)
+        _ = _ := by ring
+    exact H.trans (by rw [pow_succ]; nlinarith only [mul_le_mul_of_nonneg_left hs (pow_nonneg (by linarith : 0≤s) 4)])
+  have hKδ : 1≤K*δ := by
+    rw [show K*δ=1 by dsimp [K,δ]; field_simp [hv.ne',hw.ne']]
+  have hprod : den s t * den s (t-δ) * K ≤ 4*s^11 := by
+    calc
+      _ ≤ ((2*s^3)*(2*s^3))*s^5 :=
+        mul_le_mul (mul_le_mul du dv d1.le (by positivity)) hK (by dsimp [K]; positivity) (by positivity)
+      _ = _ := by ring
+  have h3 : s^3≤s^5 := by gcongr <;> linarith
+  have h2 : s^2≤s^5 := by gcongr <;> linarith
+  have h18 : 18*s^5≤s^11 := by
+    have ht : (18:ℚ)≤s^6 := le_trans hs (by simpa using (show s^1≤s^6 by gcongr <;> linarith))
+    calc
+      _ ≤ s^6*s^5 := mul_le_mul_of_nonneg_right ht (by positivity)
+      _ = _ := by ring
+  have hVd : (5+W)*den s t≤10*s^5 := by
+    calc
+      _ ≤ (5*s^2)*(2*s^3) :=
+        mul_le_mul (by nlinarith : 5+W≤5*s^2) du d0.le (by positivity)
+      _ = _ := by ring
+  let L := f - D s*p-s*(s-1)-(5+W)*den s t
+  have hL : 6*s^11≤L := by
+    dsimp [L]
+    nlinarith only [hf,hVd,h18,h3,h2,hdp,show 0≤s by linarith]
+  have hL0 : 0≤L := le_trans (by positivity) hL
+  have hbig : den s t * den s (t-δ) * K ≤ 4*L := by linarith
+  have H := mul_le_mul_of_nonneg_right hbig hδ.le
+  have H2 := mul_le_mul_of_nonneg_left hKδ (show 0≤den s t*den s (t-δ) by positivity)
+  have H3 : den s t * den s (t-δ) ≤ 4*L*δ := by nlinarith only [H,H2]
+  have hold := mul_le_mul_of_nonneg_right he (show 0≤den s t by positivity)
+  have H' : den s t * den s (t-δ) ≤
+      num s f (t-δ) (p+e)*den s t - num s f t p*den s (t-δ) := by
+    rw [determinant]
+    dsimp [L] at H3
+    nlinarith only [H3,hold]
+  unfold Q
+  rw [show num s f t p / den s t + 1 = (num s f t p + den s t) / den s t by field_simp]
+  apply (div_le_div_iff₀ d0 d1).mpr
+  nlinarith
+#print axioms gap
+end TwoSlope554

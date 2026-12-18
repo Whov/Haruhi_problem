@@ -1,0 +1,19 @@
+Combined general superpermutation lower bound
+Author of the extension: Bruno Bucciotti.
+
+The work extends Bruno Bucciotti's Almanac #65. The proofs build on Jay
+Pantone's chain-return reduction (#34), Jaehun Jung's alternating-chain
+argument and Lean formalization (#55 and related work), and the
+Hunter–Raudvere, Xiaolong Liu, and Jakub Halfar formalization stack,
+including Halfar's Theorem C. Related work from Stefan Djokovic is
+credited for the explicit door-window interface. No inherited work
+is claimed as new. Original notices and licenses are kept in licenses/.
+OpenAI ChatGPT assisted with proof ideas, formalization, computations,
+and write-up under Bruno Bucciotti's direction.
+
+The v565 successor-mark pricing sharpens the preceding v543 headed
+analysis without changing its geometric collision witnesses.
+
+The v566 extension transfers successor-aware pricing to the odd
+branch based on the preceding v544 transport argument and combines
+it with the even branch v565.

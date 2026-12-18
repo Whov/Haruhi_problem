@@ -1,0 +1,2 @@
+import AlmanacSolution
+#print axioms AlmanacSubmission.strongest_lower_portfolio

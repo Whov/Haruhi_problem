@@ -1,0 +1,7 @@
+'AlmanacSubmission.shorter_literal_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleWitness552.hit' depends on axioms: [propext, Quot.sound]
+'PortfolioPatch552.upgrade_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWord552.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleWitness552.no_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDouble552.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDouble552.payWith' depends on axioms: [propext, Classical.choice, Quot.sound]

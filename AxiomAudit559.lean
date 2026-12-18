@@ -1,0 +1,11 @@
+import Word559
+import Exact559
+#print axioms SuperpermutationLowerBound.Refinement.Bridge559.actual_clean
+#print axioms SuperpermutationLowerBound.Refinement.Boundary559.boundary_factor
+#print axioms SuperpermutationLowerBound.Refinement.Literal559.local17
+#print axioms SuperpermutationLowerBound.Refinement.Literal559.local20
+#print axioms SuperpermutationLowerBound.Refinement.ActualLedger559.priced17
+#print axioms SuperpermutationLowerBound.Refinement.ActualLedger559.priced20
+#print axioms SuperpermutationLowerBound.Refinement.Whole559.actual17
+#print axioms SuperpermutationLowerBound.Refinement.Whole559.actual20
+#print axioms Word559.checked
