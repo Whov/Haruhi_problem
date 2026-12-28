@@ -1,0 +1,92 @@
+# The root Lake project of a Superpermutation Almanac submission: S(13) >= 6,746,627,287, from a gap
+# certificate and Theorem C. The certificate is checked by the kernel.
+name = "almanac_submission"
+defaultTargets = ["AlmanacSolution"]
+
+# The four reserved Almanac libraries, with their files at the repository root: each has only its name
+# and no srcDir. The judge overwrites AlmanacDefs.lean, AlmanacStatement.lean and AlmanacChallenge.lean
+# with its own.
+[[lean_lib]]
+name = "AlmanacDefs"
+
+[[lean_lib]]
+name = "AlmanacStatement"
+
+[[lean_lib]]
+name = "AlmanacChallenge"
+
+[[lean_lib]]
+name = "AlmanacSolution"
+
+# Jay Pantone's statements file (Covers), from github.com/jaypantone/superperm-upper-43-80 at c8fb7ff.
+[[lean_lib]]
+name = "Challenge"
+
+# The modules of the Hunter-Raudvere library that the proof needs (github.com/urdvr/superpermutations-hunter).
+[[lean_lib]]
+name = "Hunter"
+
+# The modules of Xiaolong Liu's preimage-chain library that the proof needs
+# (github.com/Haruhiyuki/superpermutations-preimage-chain-lower-bounds).
+[[lean_lib]]
+name = "PreimageChain"
+
+# From github.com/jhalfar/superpermutations: the bridge to Hunter.Ssuper (proofs/lean/words) and the
+# lower-bound development with Theorem C (proofs/lean/lower), with the generated certificates in LowerBounds/SGen.
+[[lean_lib]]
+name = "Superperm"
+
+[[lean_lib]]
+name = "LowerBounds"
+
+# Functions on words written as numbers, and the parameters of a gap certificate.
+[[lean_lib]]
+name = "TropicEval"
+
+[[lean_lib]]
+name = "GapEval"
+
+# Gap words and standard walks.
+[[lean_lib]]
+name = "GapSound"
+
+# The new proof: an automaton whose letters are gaps gives the bound (GapAuto); lists packed into numbers (GapPack);
+# walks as rearrangements (GapAct); the checks and why they suffice (GapCert, GapOwn, GapPair); the same checks
+# in raw operations (GapFast).
+[[lean_lib]]
+name = "GapAuto"
+
+[[lean_lib]]
+name = "GapPack"
+
+[[lean_lib]]
+name = "GapAct"
+
+[[lean_lib]]
+name = "GapCert"
+
+[[lean_lib]]
+name = "GapTree"
+
+[[lean_lib]]
+name = "GapOwn"
+
+[[lean_lib]]
+name = "GapFast"
+
+[[lean_lib]]
+name = "GapPair"
+
+# The certificate for n = 13 (generated files in GapN13/) and the bound that follows from it.
+[[lean_lib]]
+name = "GapN13"
+globs = ["GapN13.*"]
+
+# The linking lemma: the Almanac template from the bound.
+[[lean_lib]]
+name = "LowerLinks"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
