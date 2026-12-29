@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,pdfauthor={Bruno Bucciotti}]{hyperref}
+\title{A stronger general lower bound for superpermutations\\ when $n$ is divisible by three}
+\author{Bruno Bucciotti}
+\date{December 2026}
+\begin{document}
+\maketitle
+\paragraph{Statement.}
+Let $S(n)$ be the minimum length of a word containing every permutation
+of $n$ symbols as a contiguous substring. The Lean theorem
+\texttt{AlmanacSubmission.stronger\_general\_lower} bounds $S(n)$ from below
+for every $n\ge13$ by \texttt{GeneralThree.thirdBound}. When $3\nmid n$ this is
+the bound of Almanac~\href{https://superpermutations.com/b/65}{\#65}.
+When $n=3m+3$ with $m\ge4$, set $s=n-1$, $h=(4m^2+5m-2)/2$ and
+\[
+S(n)\;\ge\; n+(n+1)s!-3+
+\left\lceil\frac{t((s-2)s!-2(s-1))-2s!-4p}{(s^2-2s-2)t-2s}\right\rceil,
+\qquad
+p=h+\frac{m+9}{2},\quad t=2h-1-\frac{e}{2R},
+\]
+where $e=2$ for $m\ge5$, $e=1$ for $m=4$, and $R$ is the return order defined
+below. In \#65 this branch has $p=h+(m+5)/2$ and $t=2h-1$.
+
+\paragraph{Inherited results.}
+The transfer from a chain inequality to a word bound, the chain model and the
+return theorem for a repeated pair of chains are Jay Pantone's
+(\href{https://superpermutations.com/b/34}{\#34}); the development also builds
+on Jaehun Jung's bound (\href{https://superpermutations.com/b/55}{\#55}) and
+its Lean formalization, and on work of Jakub Halfar, Zach Hunter, Uku Raudvere
+and Xiaolong Liu. The module inventory lists the origin of every file.
+
+\paragraph{The return order.}
+On the coordinates $\{0,\dots,s\}$ let $\rho$ fix $0$ and $1$ and act as the
+cycle $2\to3\to\cdots\to s\to2$. Let $g$ fix $0$, send $1\to5$, $2\to4$,
+$s-2\to2$, $s-1\to3$, $s\to1$, and send $i\to i+3$ for $3\le i\le s-3$.
+Put $A=2m^2+3m-1$ and $B=2m(m+1)-2$. Then $R$ is the order of the permutation
+$\rho\,g^{B}\rho\,g^{A}$ (\texttt{RepeatPacking.returnTwo}).
+For $m=4,5,6$ it is $20$, $24$, $18$.
+
+\paragraph{Argument.}
+A chain segment is cut greedily into single chains of length at most
+$v=2m(m+1)$ and pairs of consecutive chains, the first longer than $v$. In \#65
+a segment of $K$ chains with total length $\Sigma$ satisfies
+$2\Sigma\le(2h-1)K+O(m)$, and the only pair that meets this rate for long is
+$P=(A,B)$, of total length $A+B=2h-1$.
+\begin{enumerate}
+\item Give a piece of $k$ chains and total length $\ell$ the score
+$k(2h-1)-2\ell$. The pair $P$ scores $0$. A pair starting with the maximal
+length $2m^2+3m$ can score $-2$, but if its second chain has length at least
+$m+2$, the chain before it has length at most $m+1$ (the directed exclusion of
+\#65), and a piece ending in such a short chain scores far more than $6$.
+Moving a credit of $4$ from that piece, every piece other than $P$ scores
+at least $e$ (\texttt{RepeatPacking.step}).
+\item $R$ consecutive copies of $P$ act as the identity on the coordinates, so
+they would repeat a permutation class inside one segment. Hence at most $R-1$
+copies of $P$ are consecutive.
+\item With $N$ pieces there are therefore at least $(N+1)/R-1$ pieces other
+than $P$, and $K\le2(N+1)$. The total score is at least $eK/(2R)-O(m)$, which
+gives the stated $t$ and $p$ (\texttt{RepeatPacking.sum\_repeat}).
+\end{enumerate}
+
+\paragraph{Comparison.}
+A permutation of $3m+3$ points has order at most $3^{m+1}$, since the product
+of its cycle lengths $x$ satisfies $x^3\le3^x$ factor by factor. With
+$2h-1<s^2/2$ this makes the gain before rounding at least $1$ as soon as
+$3\cdot3^{m+1}s^8\le16\,s!$, which holds for every $m\ge4$. So the new bound is
+strictly larger than \#65 at every $n\ge15$ divisible by three
+(\texttt{GeneralThree.third\_gt\_second}).
+
+\begin{center}
+\begin{tabular}{r|r|r|r}
+$n$ & Bound \#65 & Present bound & Gain\\ \hline
+15 & $1{,}401{,}154{,}860{,}916$ & $1{,}401{,}154{,}860{,}965$ & $49$\\
+18 & $6{,}779{,}149{,}503{,}652{,}748$ & $6{,}779{,}149{,}503{,}715{,}131$ & $62{,}383$\\
+21 & $53{,}646{,}169{,}306{,}192{,}127{,}039$ & $53{,}646{,}169{,}306{,}336{,}625{,}348$ & $144{,}498{,}309$
+\end{tabular}
+\end{center}
+The present values in the table, and the value of \#65 at $n=15$, are checked
+in \texttt{source/RepeatValues.lean}. No new explicit superpermutation is
+claimed.
+
+\paragraph{Contributions.}
+Bruno Bucciotti set the research direction. Anthropic's Claude developed the
+new step, its Lean formalization and this draft under his direction. The
+arguments of \#65 were developed with OpenAI's ChatGPT assistant.
+\end{document}
