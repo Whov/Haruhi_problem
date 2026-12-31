@@ -1,0 +1,224 @@
+import PWalk
+import Normalize
+
+/-! One start is closed by a priced search of the rest. -/
+namespace Priced
+open CoverToChains SuperpermLowerBounds Hunter PreimageChain IntervalBound PricedBridge
+
+/-- Total gain form of the counter-example inequality. -/
+theorem counter_gain {F : List (List R)} {reps : List (Vtx 8)} (h : Counter F reps)
+    (g : Vtx 8 → Int) (hg : BlockPrice g) (κ : Int)
+    (fair : Fair Solo Pair (fun x => (x.entries.map g).sum) κ) :
+    (reps.map g).sum + κ * (F.flatten.length + F.length - 771) ≤
+      total (fun x => (x.entries.map g).sum) F.flatten := by
+  have e : worth 0 g = fun x => (x.entries.map g).sum := by
+    funext x; simp [worth]
+  have z := h.value (-κ) 0 g hg (by rw [e]; simpa using fair)
+  rw [e] at z
+  simp only [useCount] at z
+  push_cast at z
+  have : κ * ((F.flatten.length:Int) + F.length - 771) =
+    κ * ((F.flatten.length:Int) + F.length) - κ * 771 := by ring
+  rw [this]
+  linarith
+
+theorem total_cat (f : R → Int) (F : List (List R)) (κ : Int) :
+    total f F.flatten - κ * F.flatten.length = (F.map fun x => total' (fun y => -κ + f y) x).sum := by
+  induction F with
+  | nil => simp [total]
+  | cons x t ih =>
+    have e : ∀ L : List R, total' (fun y => -κ + f y) L = total f L - κ * L.length := by
+      intro L
+      induction L with
+      | nil => simp [total', total]
+      | cons y s i =>
+        simp only [total', total, List.map_cons, List.sum_cons, List.length_cons] at i ⊢
+        rw [i]; push_cast; ring
+    rw [List.flatten_cons, List.map_cons, List.sum_cons, ← ih, e]
+    simp only [total, List.map_append, List.sum_append, List.length_append]
+    push_cast; ring
+
+/-- In score form: the chains together reach the target. -/
+theorem counter_score {F : List (List R)} {reps : List (Vtx 8)} (h : Counter F reps)
+    (g : Vtx 8 → Int) (hg : BlockPrice g) (κ : Int)
+    (fair : Fair Solo Pair (fun x => (x.entries.map g).sum) κ) :
+    (reps.map g).sum + κ * (F.length - 771) ≤
+      (F.map fun x => total' (fun y => -κ + (y.entries.map g).sum) x).sum := by
+  have a := counter_gain h g hg κ fair
+  rw [← total_cat (fun x => (x.entries.map g).sum) F κ]
+  have : κ * ((F.flatten.length:Int) + F.length - 771) =
+    κ * (F.length - 771) + κ * F.flatten.length := by ring
+  rw [this] at a
+  linarith
+
+theorem rename_entries (f : Relabelling 8) (x : R) :
+    (renameRow f x).entries = x.entries.map (relabelV f) := by
+  simp only [NRow.entries, renameRow, List.map_map, Function.comp_def, move_iter]
+
+theorem counter_rename {F : List (List R)} {reps : List (Vtx 8)} (d : reps.Pairwise apart)
+    (cov : ∀ v : Vtx 8, ∃ e ∈ reps, (v : List ℕ) ~r (e : List ℕ))
+    (h : Counter F reps) (f : Relabelling 8) : Counter (F.map (List.map (renameRow f))) reps := by
+  have fl : (F.map (List.map (renameRow f))).flatten = F.flatten.map (renameRow f) :=
+    (List.map_flatten ..).symm
+  obtain ⟨inv,right,_⟩ := undo_rename f
+  constructor
+  · rw [fl, move_entries]
+    exact h.distinct.map _ (fun x y a k => a ((relabelV_isRotated_iff f x y).mp k))
+  · rw [fl]
+    intro x hx
+    obtain ⟨y,hy,rfl⟩ := List.mem_map.mp hx
+    exact h.lens y hy
+  · intro L hL
+    obtain ⟨l,hl,rfl⟩ := List.mem_map.mp hL
+    have g := h.links l hl
+    exact ⟨fun e => g.1 (List.map_eq_nil_iff.mp e), by rw [move_seams]; exact g.2⟩
+  · have := h.uses
+    simpa only [useCount, fl, List.length_map] using this
+  · intro a b p hp fair
+    have hp' : BlockPrice (fun v => p (relabelV f v)) := fun x y r =>
+      hp _ _ ((relabelV_isRotated_iff f x y).mpr r)
+    have w : ∀ x, worth b (fun v => p (relabelV f v)) x = worth b p (renameRow f x) := by
+      intro x
+      unfold worth
+      rw [rename_entries, List.map_map]
+      rfl
+    have z := h.value a b _ hp' ⟨fair.1, fun x hx => by rw [w]; exact fair.2.1 _ hx,
+      fun x y hx => by
+        rw [w, w]
+        refine fair.2.2 _ _ ⟨hx.1,?_⟩
+        change relabelV f y.entry = tau2V^[6-y.len] (relabelV f x.entry)
+        rw [← move_iter, hx.2]⟩
+    have s : (reps.map (fun v => p (relabelV f v))).sum = (reps.map p).sum := by
+      have := sums_eq p hp (reps.map (relabelV f)) reps
+        (d.map _ (fun x y a k => a ((relabelV_isRotated_iff f x y).mp k))) d
+        (fun a _ => cov a)
+        (fun b _ => by
+          have e : relabelV f (inv ⟨b,1⟩).entry = b := congrArg NRow.entry (right ⟨b,1⟩)
+          obtain ⟨r,hr,k⟩ := cov (inv ⟨b,1⟩).entry
+          refine ⟨relabelV f r, List.mem_map_of_mem hr,?_⟩
+          have := (relabelV_isRotated_iff f _ _).mpr k
+          rwa [e] at this)
+      rw [List.map_map] at this
+      exact this
+    have t : total (worth b (fun v => p (relabelV f v))) F.flatten =
+        total (worth b p) (F.map (List.map (renameRow f))).flatten := by
+      rw [fl]
+      simp only [total, List.map_map]
+      congr 1
+      apply List.map_congr_left
+      intro x _
+      exact w x
+    rw [s, t] at z
+    simpa only [useCount, fl, List.length_map] using z
+
+/-- Unpriced score of a row. -/
+def plain (A B : Int) (x : R) : Int := A - B * (7 - (x.len:Int))
+
+/-- A counter-example in normal form: one chain is cut at its last minimum, and the part after it
+starts with the row of the identity. -/
+structure Start (F : List (List R)) (A B S : Int) (pre P : List R) : Prop where
+  mem : ∃ X Y, F = X ++ (pre ++ P) :: Y
+  head : ∃ t, P = (⟨idVtx 8,7⟩ : R) :: t
+  up : ∀ a b, P = a ++ b → a ≠ [] → 0 < total' (plain A B) a
+  down : ∀ a b, pre = a ++ b → total' (plain A B) b ≤ 0
+  big : S ≤ F.length * total' (plain A B) P
+
+theorem some_large {F : List (List R)} (f : List R → Int) (ne : F ≠ []) :
+    ∃ x ∈ F, (F.map f).sum ≤ F.length * f x := by
+  by_contra! no
+  have : ∀ G : List (List R), (∀ x ∈ G, (F.map f).sum > F.length * f x) → G ≠ [] →
+      F.length * (G.map f).sum < G.length * (F.map f).sum := by
+    intro G
+    induction G with
+    | nil => intro _ h; exact (h rfl).elim
+    | cons x t ih =>
+      intro h _
+      have hx := h x (by simp)
+      simp only [List.map_cons, List.sum_cons, List.length_cons]
+      push_cast
+      rw [mul_add, add_mul, one_mul]
+      by_cases e : t = []
+      · subst e; simpa using hx
+      · have := ih (fun y hy => h y (by simp [hy])) e
+        linarith
+  exact lt_irrefl _ (this F (fun x hx => no x hx) ne)
+
+theorem start_exists {F : List (List R)} {reps : List (Vtx 8)} (d : reps.Pairwise apart)
+    (cov : ∀ v : Vtx 8, ∃ e ∈ reps, (v : List ℕ) ~r (e : List ℕ)) (len : reps.length = 5040)
+    (h : Counter F reps) {A B : Int} (ha : 0 < A) (hab : A < B)
+    (pos : 0 < 5040 * B + (7*B-A) * (F.length - 771)) :
+    ∃ K pre P, Counter K reps ∧ K.length = F.length ∧
+      Start K A B (5040 * B + (7*B-A) * (F.length - 771)) pre P := by
+  have fair : Fair Solo Pair (fun x : R => (x.entries.map (fun _ => B)).sum) (7*B-A) := by
+    have e : ∀ x : R, (x.entries.map (fun _ => B)).sum = x.len * B := by
+      intro x; simp [NRow.entries]
+    refine ⟨by omega,?_,?_⟩
+    · intro x hx
+      dsimp only
+      rw [e]
+      have : (x.len:Int) ≤ 6 := by exact_mod_cast hx
+      nlinarith
+    · intro x y hx
+      dsimp only
+      rw [e, e]
+      have : (x.len:Int) + y.len ≤ 6 := by exact_mod_cast hx.1
+      nlinarith
+  have s := counter_score h (fun _ => B) (fun _ _ _ => rfl) _ fair
+  have e1 : (reps.map fun _ => B).sum = 5040 * B := by
+    rw [List.map_const', List.sum_replicate, len, nsmul_eq_mul]; norm_cast
+  have e2 : (fun y : R => -(7*B-A) + (y.entries.map (fun _ => B)).sum) = plain A B := by
+    funext y
+    simp only [plain, NRow.entries, List.map_map, Function.comp_def, List.map_const', List.sum_replicate,
+      List.length_range, nsmul_eq_mul]
+    ring
+  rw [e1, e2] at s
+  have ne : F ≠ [] := by
+    rintro rfl
+    simp at s pos
+    omega
+  obtain ⟨x,hx,bx⟩ := some_large (fun x => total' (plain A B) x) ne
+  obtain ⟨u,v,e,le,up,dn⟩ := last_minimum (x.map (plain A B))
+  obtain ⟨pre,P,rfl,rfl,rfl⟩ := List.map_eq_append_iff.mp e
+  have big : 5040 * B + (7*B-A) * (F.length - 771) ≤ F.length * total' (plain A B) P := by
+    have : total' (plain A B) (pre ++ P) ≤ total' (plain A B) P := le
+    have : (F.length:Int) * total' (plain A B) (pre ++ P) ≤ F.length * total' (plain A B) P :=
+      mul_le_mul_of_nonneg_left this (Int.natCast_nonneg _)
+    linarith
+  have up' : ∀ a b, P = a ++ b → a ≠ [] → 0 < total' (plain A B) a := by
+    intro a b hab ne
+    exact up (a.map _) (b.map _) (by rw [hab, List.map_append]) (by simpa using ne)
+  cases P with
+  | nil => simp [total'] at big; omega
+  | cons y t =>
+    have ly := h.lens y (List.mem_flatten.mpr ⟨_,hx,by simp⟩)
+    have full : y.len = 7 := by
+      have := up' [y] t rfl (by simp)
+      simp only [total', plain, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Int.add_zero] at this
+      by_contra! short
+      have : (y.len:Int) ≤ 6 := by omega
+      nlinarith
+    let f := normRelabelling y.entry
+    have pl : ∀ L : List R, total' (plain A B) (L.map (renameRow f)) = total' (plain A B) L := by
+      intro L; simp only [total', List.map_map]; rfl
+    refine ⟨F.map (List.map (renameRow f)), pre.map (renameRow f), (y::t).map (renameRow f),
+      counter_rename d cov h f, by simp, ?_⟩
+    constructor
+    · obtain ⟨X,Y,e⟩ := List.append_of_mem hx
+      exact ⟨X.map (List.map (renameRow f)), Y.map (List.map (renameRow f)), by rw [e]; simp⟩
+    · refine ⟨t.map (renameRow f),?_⟩
+      have a : renameRow f y = (⟨idVtx 8,7⟩ : R) := by
+        unfold renameRow
+        rw [relabelV_normRelabelling, full]
+      rw [List.map_cons, a]
+    · intro a b hab ne
+      obtain ⟨a',b',e,rfl,rfl⟩ := List.map_eq_append_iff.mp hab
+      rw [pl]
+      exact up' a' b' e (by simpa using ne)
+    · intro a b hab
+      obtain ⟨a',b',e,rfl,rfl⟩ := List.map_eq_append_iff.mp hab
+      rw [pl]
+      exact dn (a'.map _) (b'.map _) (by rw [e, List.map_append])
+    · rw [pl, List.length_map]
+      exact big
+
+end Priced
