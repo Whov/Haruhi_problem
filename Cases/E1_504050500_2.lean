@@ -1,0 +1,7 @@
+import Cases.N1_504050500
+set_option maxRecDepth 1000000
+set_option Elab.async false
+namespace K8
+theorem g1_504050500_580 : gapC PR1_504050500 3230 2322 U1_504050500 580 841 = true := by decide +kernel
+theorem r1_504050500_4 : S1_504050500_4.all (fun s => rightC 451 2064 PR1_504050500 3230 2322 s.1 s.2.1 s.2.2.1 s.2.2.2) = true := by decide +kernel
+end K8

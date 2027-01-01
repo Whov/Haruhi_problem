@@ -1,0 +1,6 @@
+import Cases.N1_50404010101010101
+set_option maxRecDepth 1000000
+set_option Elab.async false
+namespace K8
+theorem h1_50404010101010101 : headC INV 769 451 1 true p1_50404010101010101 PR1_50404010101010101 3945 3409 1640 U1_50404010101010101 725 1162 2694100 104010 = true := by decide +kernel
+end K8
